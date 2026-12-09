@@ -6,7 +6,7 @@
   "compatibility": {
     "minimum": 13,
     "verified": 13.351,
-    "maximum": 13
+    "maximum": 14
   },
   "authors": [
     {
@@ -118,7 +118,7 @@
   "download": "#{DOWNLOAD}#",
   "license": "LICENSE",
   "readme": "README.md",
-  "bugs": "https://github.com/philote/urban-shadows-pbta/issues",
+  "bugs": "https://github.com/RebelliousSmile/urban-shadows-pbta/issues",
   "media": [
     {
       "type": "screenshot",
