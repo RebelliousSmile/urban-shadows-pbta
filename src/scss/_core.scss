@@ -97,9 +97,9 @@
         }
 
         &:focus-visible {
-            // Inside the tab: outside, the bar's box clips it. A focused tab always has the dark hover fill.
+            // Inside the tab (the bar clips an outer outline), against the edge: the tab has only 4px of padding. A focused tab always has the dark hover fill.
             outline: 2px solid colors.$c-white;
-            outline-offset: -4px;
+            outline-offset: -2px;
         }
     }
 
