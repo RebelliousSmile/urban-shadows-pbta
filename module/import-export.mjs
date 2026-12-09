@@ -37,7 +37,7 @@ async function itemData(entry) {
  * @returns {Promise<Actor|null>}
  */
 export async function importCharacter(text) {
-  const read = readCharacter(text);
+  const read = await readCharacter(text);
   if (!read.ok) {
     notify("error", "US2E.Import.error.invalid", { errors: read.errors.join(" ; ") });
     return null;

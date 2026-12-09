@@ -12,31 +12,31 @@ const compendium = {
   equipment: [{ uuid: "Compendium.x.gear.Item.G", name: "9mm Beretta" }],
 };
 
-test("a valid document is read", () => {
-  const result = readCharacter(SAMPLE);
+test("a valid document is read", async () => {
+  const result = await readCharacter(SAMPLE);
   assert.equal(result.ok, true);
   assert.equal(result.document.slug, "the-aware");
 });
 
-test("a document that the schema refuses is not corrected", () => {
-  const result = readCharacter('slug = "x"');
+test("a document that the schema refuses is not corrected", async () => {
+  const result = await readCharacter('slug = "x"');
   assert.equal(result.ok, false);
   assert.ok(result.errors.some((e) => e.startsWith("name:")));
 });
 
-test("TOML syntax errors are reported, not thrown", () => {
-  const result = readCharacter("slug = ");
+test("TOML syntax errors are reported, not thrown", async () => {
+  const result = await readCharacter("slug = ");
   assert.equal(result.ok, false);
   assert.ok(result.errors.length > 0);
 });
 
-test("another game is refused", () => {
-  const result = readCharacter(SAMPLE.replace('game = "urban-shadows"', 'game = "monsterhearts"'));
+test("another game is refused", async () => {
+  const result = await readCharacter(SAMPLE.replace('game = "urban-shadows"', 'game = "monsterhearts"'));
   assert.equal(result.ok, false);
 });
 
-test("the plan carries name, playbook, stats, details and attributes", () => {
-  const { document } = readCharacter(SAMPLE);
+test("the plan carries name, playbook, stats, details and attributes", async () => {
+  const { document } = await readCharacter(SAMPLE);
   const plan = planCharacter(document, compendium);
   assert.equal(plan.name, "Alex (they/them)");
   assert.equal(plan.playbook.uuid, "Compendium.x.playbooks.Item.A");
@@ -51,8 +51,8 @@ test("the plan carries name, playbook, stats, details and attributes", () => {
   });
 });
 
-test("compendium moves and gear are referenced, the rest is created", () => {
-  const { document } = readCharacter(SAMPLE);
+test("compendium moves and gear are referenced, the rest is created", async () => {
+  const { document } = await readCharacter(SAMPLE);
   const plan = planCharacter(document, compendium);
   assert.deepEqual(plan.moves, [{ uuid: "Compendium.x.playbooks.Item.M" }]);
   assert.equal(plan.gear.length, 4);
@@ -60,29 +60,29 @@ test("compendium moves and gear are referenced, the rest is created", () => {
   assert.equal(plan.gear[0].data.name, "A small apartment");
 });
 
-test("a move absent from the compendium is created and reported", () => {
-  const { document } = readCharacter(SAMPLE);
+test("a move absent from the compendium is created and reported", async () => {
+  const { document } = await readCharacter(SAMPLE);
   const plan = planCharacter(document, { ...compendium, moves: [] });
   assert.equal(plan.moves[0].data.name, "I Know a Guy");
   assert.equal(plan.moves[0].data.system.moveType, "playbook");
   assert.ok(plan.warnings.some((w) => w.key === "US2E.Import.warning.moveCreated"));
 });
 
-test("a move marked as not acquired is skipped", () => {
-  const { document } = readCharacter(SAMPLE.replace('moveType = "playbook"', 'moveType = "playbook"\nchecked = false'));
+test("a move marked as not acquired is skipped", async () => {
+  const { document } = await readCharacter(SAMPLE.replace('moveType = "playbook"', 'moveType = "playbook"\nchecked = false'));
   assert.deepEqual(planCharacter(document, compendium).moves, []);
 });
 
-test("a missing playbook is reported and the rest is still planned", () => {
-  const { document } = readCharacter(SAMPLE);
+test("a missing playbook is reported and the rest is still planned", async () => {
+  const { document } = await readCharacter(SAMPLE);
   const plan = planCharacter(document, { ...compendium, playbooks: [] });
   assert.equal(plan.playbook, null);
   assert.ok(plan.warnings.some((w) => w.key === "US2E.Import.warning.playbookMissing"));
   assert.equal(plan.update["system.stats.blood.value"], 0);
 });
 
-test("sections that are not character state are reported as not imported", () => {
-  const { document } = readCharacter(SAMPLE);
+test("sections that are not character state are reported as not imported", async () => {
+  const { document } = await readCharacter(SAMPLE);
   const warning = planCharacter(document, compendium).warnings.find((w) => w.key === "US2E.Import.warning.ignored");
   assert.ok(warning);
   for (const section of ["harm", "statuses", "editorial", "creation"]) assert.ok(warning.data.sections.includes(section));

@@ -1,7 +1,7 @@
 // Character import from a schema-pbta `urban-shadows-playbook` TOML document.
 // Pure module: no Foundry global is used here, so it runs (and is tested) under Node.
 // The Foundry side lives in `../import-export.mjs`.
-import { parseUrbanShadowsPlaybookToml } from "../vendor/schema-pbta.mjs";
+// The schema-pbta codec (a large bundle) is loaded on first use, not at startup.
 
 export const GAME = "urban-shadows";
 export const STAT_KEYS = Object.freeze(["blood", "heart", "mind", "spirit", "mortalis", "night", "power", "wild"]);
@@ -38,12 +38,13 @@ function issueMessages(error) {
 
 /**
  * Reads and validates a TOML text with the schema-pbta codec. Nothing is corrected: an invalid document is refused.
- * @returns {{ok: true, document: object} | {ok: false, errors: string[]}}
+ * @returns {Promise<{ok: true, document: object} | {ok: false, errors: string[]}>}
  */
-export function readCharacter(text) {
+export async function readCharacter(text) {
   const source = String(text ?? "").replace(/^\uFEFF/, "");
   let document;
   try {
+    const { parseUrbanShadowsPlaybookToml } = await import("../vendor/schema-pbta.mjs");
     document = parseUrbanShadowsPlaybookToml(source);
   } catch (error) {
     return { ok: false, errors: issueMessages(error) };
