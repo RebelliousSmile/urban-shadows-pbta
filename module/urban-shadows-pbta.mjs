@@ -6,6 +6,7 @@ import { UrbanShadowsCityHubSheetMixin } from "./sheets/city-hub-sheet.mjs";
 import { CityHubModel } from "./data/cityHubModel.mjs";
 import { UrbanShadowsActorMixin } from "./documents/actor.mjs";
 import { registerImportButton } from "./import-export.mjs";
+import { makeTabsKeyboardAccessible } from "./helpers/tabs.mjs";
 
 // Make Urban Shadows helper functions available globally
 window.UrbanShadows = utils.UrbanShadows || {};
@@ -166,6 +167,7 @@ Hooks.once("ready", async function () {
 const SCAR_LABELS = { blood: "shattered", heart: "crushed", mind: "fractured", spirit: "broken" };
 
 Hooks.on("renderActorSheet", (app, html) => {
+  makeTabsKeyboardAccessible(html[0]);
   if (app.actor?.type !== "character") return;
   for (const [stat, scar] of Object.entries(SCAR_LABELS)) {
     const toggle = html[0].querySelector(

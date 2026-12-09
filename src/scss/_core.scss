@@ -87,6 +87,11 @@
             color: colors.$c-white;
             font-weight: bold;
         }
+
+        &:focus-visible {
+            outline: 2px solid colors.$c-plum;
+            outline-offset: 2px;
+        }
     }
 
     .sheet-attributes-top {
