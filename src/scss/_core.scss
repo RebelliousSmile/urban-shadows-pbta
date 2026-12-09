@@ -89,8 +89,9 @@
         }
 
         &:focus-visible {
-            outline: 2px solid colors.$c-plum;
-            outline-offset: 2px;
+            // Inside the tab: outside, the bar's box clips it. A focused tab always has the dark hover fill.
+            outline: 2px solid colors.$c-white;
+            outline-offset: -4px;
         }
     }
 
