@@ -24,6 +24,7 @@
         "CharacterSheets": {
             "advancementsTab": "Advancements",
             "playbookTab": "Playbook",
+            "noPlaybook": "Choose a playbook in the list at the top of the sheet to show its fields.",
             "rollResults": {
                 "complications": "Complications",
                 "partialSuccess": "Partial Success",

@@ -67,6 +67,12 @@
 }
 
 .playbook-attributes {
+    .pb-empty {
+        padding: 1rem;
+        font-style: italic;
+        opacity: 0.7;
+    }
+
     .pb-attr {
         // display: grid;
         // grid-template-columns: repeat(2, 1fr);

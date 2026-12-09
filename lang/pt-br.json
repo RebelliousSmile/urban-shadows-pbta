@@ -24,6 +24,7 @@
         "CharacterSheets": {
             "advancementsTab": "Avanços",
             "playbookTab": "Manual",
+            "noPlaybook": "Escolha um manual na lista no topo da ficha para exibir seus campos.",
             "rollResults": {
                 "complications": "Complicações",
                 "partialSuccess": "Sucesso Parcial",

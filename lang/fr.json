@@ -18,12 +18,13 @@
                 }
             },
             "statToggle": {
-                "label": "Cicatrice"
+                "label": "Séquelle"
             }
         },
         "CharacterSheets": {
             "advancementsTab": "Évolutions",
             "playbookTab": "Livret",
+            "noPlaybook": "Choisissez un livret dans la liste en haut de la fiche pour afficher ses champs.",
             "rollResults": {
                 "complications": "Complications",
                 "partialSuccess": "Réussite partielle",
@@ -38,18 +39,18 @@
             "stats": {
                 "blood": "Sang",
                 "heart": "Cœur",
-                "mind": "Intellect",
-                "spirit": "Esprit",
-                "mortalis": "Mortalis",
-                "night": "Nuit",
-                "power": "Pouvoir",
-                "wild": "Sauvage"
+                "mind": "Esprit",
+                "spirit": "Âme",
+                "mortalis": "Mortels",
+                "night": "Nocturnes",
+                "power": "Éveillés",
+                "wild": "Indomptés"
             },
             "statToggle": "Bascule de stat",
             "details": {
                 "biographyLabel": "Biographie",
                 "lookLabel": "Apparence",
-                "demeanorLabel": "Comportement",
+                "demeanorLabel": "Attitude",
                 "questionsLabel": "Questions",
                 "notesLabel": "Notes"
             },
@@ -74,34 +75,34 @@
                     "label": "Blessures",
                     "options": {
                         "0": {
-                            "label": "Armure"
+                            "label": "Protection"
                         },
                         "1": {
-                            "label": "Légère"
+                            "label": "Légères"
                         },
                         "2": {
-                            "label": "Grave"
+                            "label": "Graves"
                         },
                         "3": {
-                            "label": "Critique"
+                            "label": "Critiques"
                         }
                     }
                 },
                 "advancement": {
-                    "label": "Évolution",
+                    "label": "Progression",
                     "description": "Quand vous avez coché les quatre, effacez et évoluez",
                     "options": {
                         "0": {
-                            "label": "Mortalis"
+                            "label": "Mortels"
                         },
                         "1": {
-                            "label": "Nuit"
+                            "label": "Nocturnes"
                         },
                         "2": {
-                            "label": "Pouvoir"
+                            "label": "Éveillés"
                         },
                         "3": {
-                            "label": "Sauvage"
+                            "label": "Indomptés"
                         }
                     }
                 },
@@ -118,7 +119,7 @@
                     "description": "Ceux qui sont pris dans votre toile :"
                 },
                 "letItOut": {
-                    "label": "Capacités « Laisser sortir »"
+                    "label": "Capacités « Lâcher la bête »"
                 },
                 "debts": {
                     "label": "Dettes"
@@ -356,7 +357,7 @@
             "details": {
                 "biographyLabel": "Biographie",
                 "lookLabel": "Apparence",
-                "demeanorLabel": "Comportement",
+                "demeanorLabel": "Attitude",
                 "informationLabel": "Informations",
                 "informationValue": "Rôle : <br>Trait : <br>Travers : <br>Présentation : ",
                 "debtsLabel": "Dettes",
@@ -371,10 +372,10 @@
                 "debtLabel": "Dette"
             },
             "circleOptions": {
-                "mortalisLabel": "Mortalis",
-                "nightLabel": "Nuit",
-                "powerLabel": "Pouvoir",
-                "wildLabel": "Sauvage"
+                "mortalisLabel": "Mortel",
+                "nightLabel": "Nocturne",
+                "powerLabel": "Éveillé",
+                "wildLabel": "Indompté"
             }
         },
         "Tags": {
