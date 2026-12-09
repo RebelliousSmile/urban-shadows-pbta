@@ -46,3 +46,6 @@ foundry
 CLAUDE.md
 GEMINI.md
 .claude/
+
+# AIDD working docs (audits, plans) - local only
+aidd_docs/

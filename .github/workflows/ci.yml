@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Consistency checks (playbook slugs, languages, pack JSON)
+        run: npm run check
+
+      - name: Build SCSS and check css/ is up to date
+        run: |
+          npm run build
+          git diff --exit-code -- css/
+
+      - name: Build packs
+        run: npm run pullJSONtoLDB

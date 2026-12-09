@@ -16,7 +16,7 @@ const TARGET_VERSION = "2.0.0";
  * Asset path mapping from old paths to new paths
  * Based on asset reorganization from root-level to organized /assets/ structure
  */
-const ASSET_PATH_MAPPINGS = {
+export const ASSET_PATH_MAPPINGS = {
   // Gear icons moved from assets/icons/gear/ to assets/cc-assets/gear/
   "assets/icons/gear/": "assets/cc-assets/gear/",
 
@@ -192,7 +192,7 @@ async function migrateSceneAssets() {
 /**
  * Check if an asset path needs updating
  */
-function needsPathUpdate(path) {
+export function needsPathUpdate(path) {
   if (!path || typeof path !== "string") return false;
 
   // Normalize path to check for old patterns
@@ -217,7 +217,7 @@ function needsPathUpdate(path) {
 /**
  * Update an asset path from old to new format
  */
-function updateAssetPath(oldPath) {
+export function updateAssetPath(oldPath) {
   if (!oldPath || typeof oldPath !== "string") return oldPath;
 
   const modulePrefix = "modules/urban-shadows-pbta/";
