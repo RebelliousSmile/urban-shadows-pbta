@@ -1,5 +1,5 @@
 // Character import (Foundry side). Reading, validation and mapping are in `import/character-import.mjs`.
-import { planCharacter, readCharacter, selectRelationships } from "./import/character-import.mjs";
+import { planCharacter, readCharacter, resolveUpdate } from "./import/character-import.mjs";
 
 const MODULE_ID = "urban-shadows-pbta";
 
@@ -52,18 +52,12 @@ export async function importCharacter(text) {
   }
 
   // Fields come from the sheet configuration and from the playbook: only write those that exist.
-  const update = { ...plan.update };
-  if (plan.relationships) {
-    const { attribute, labels } = plan.relationships;
-    const { update: ticks, unmatched } = selectRelationships(attribute, actor.system.attributes?.[attribute]?.options, labels);
-    Object.assign(update, ticks);
-    for (const label of unmatched) warnings.push({ key: "US2E.Import.warning.relationship", data: { label } });
-  }
-  for (const path of Object.keys(update)) {
-    if (foundry.utils.hasProperty(actor, path)) continue;
-    delete update[path];
-    warnings.push({ key: "US2E.Import.warning.field", data: { path } });
-  }
+  const { update, warnings: dropped } = resolveUpdate(
+    plan,
+    plan.relationships ? actor.system.attributes?.[plan.relationships.attribute]?.options : undefined,
+    (path) => foundry.utils.hasProperty(actor, path),
+  );
+  warnings.push(...dropped);
   if (Object.keys(update).length) await actor.update(update);
 
   const items = (await Promise.all([...plan.moves, ...plan.gear].map(itemData))).filter(Boolean);

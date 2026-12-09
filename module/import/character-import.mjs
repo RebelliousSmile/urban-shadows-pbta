@@ -185,3 +185,28 @@ export function selectRelationships(attribute, options, labels) {
   }
   return { update, unmatched };
 }
+
+/**
+ * What can be written on a freshly created actor: the plan's update plus the ticked relationships, restricted to
+ * the paths the actor really has (the sheet configuration and the playbook decide). Nothing is written silently
+ * wrong: every dropped path or unmatched relationship becomes a warning.
+ * @param {{update: Record<string, unknown>, relationships: ({attribute: string, labels: string[]}|null)}} plan
+ * @param {Record<string, {label: string}>|undefined} relationshipOptions options of the actor's relationship attribute
+ * @param {(path: string) => boolean} hasPath whether the actor has this data path
+ * @returns {{update: Record<string, unknown>, warnings: {key: string, data: object}[]}}
+ */
+export function resolveUpdate(plan, relationshipOptions, hasPath) {
+  const update = { ...plan.update };
+  const warnings = [];
+  if (plan.relationships) {
+    const { update: ticks, unmatched } = selectRelationships(plan.relationships.attribute, relationshipOptions, plan.relationships.labels);
+    Object.assign(update, ticks);
+    for (const label of unmatched) warnings.push({ key: "US2E.Import.warning.relationship", data: { label } });
+  }
+  for (const path of Object.keys(update)) {
+    if (hasPath(path)) continue;
+    delete update[path];
+    warnings.push({ key: "US2E.Import.warning.field", data: { path } });
+  }
+  return { update, warnings };
+}

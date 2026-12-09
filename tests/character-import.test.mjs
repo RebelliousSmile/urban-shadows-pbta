@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import {
-  gearTags, normalize, planCharacter, readCharacter, selectRelationships, toList, toParagraphs,
+  gearTags, normalize, planCharacter, readCharacter, resolveUpdate, selectRelationships, toList, toParagraphs,
 } from "../module/import/character-import.mjs";
 
 const SAMPLE = readFileSync(new URL("./fixtures/the-aware.toml", import.meta.url), "utf8");
@@ -114,4 +114,27 @@ test("text helpers escape HTML and compare without accents or case", () => {
   assert.equal(toParagraphs("a <b>\n\nc"), "<p>a &lt;b&gt;</p><p>c</p>");
   assert.equal(toList(["x & y"]), "<ul><li><p>x &amp; y</p></li></ul>");
   assert.equal(normalize("Évolution  d'Âme!"), "evolution d ame");
+});
+
+test("resolveUpdate keeps the paths the actor has and warns about the others", () => {
+  const plan = { update: { "system.stats.blood.value": 1, "system.details.lookOne.value": "<p>x</p>" }, relationships: null };
+  const { update, warnings } = resolveUpdate(plan, undefined, (path) => path.startsWith("system.stats."));
+  assert.deepEqual(update, { "system.stats.blood.value": 1 });
+  assert.deepEqual(warnings, [{ key: "US2E.Import.warning.field", data: { path: "system.details.lookOne.value" } }]);
+});
+
+test("resolveUpdate ticks matched relationships and reports the others, without touching the plan", () => {
+  const options = { 0: { label: "A younger sibling who relies on you", value: false } };
+  const plan = { update: {}, relationships: { attribute: "TheAware", labels: ["Younger sibling", "Rival"] } };
+  const { update, warnings } = resolveUpdate(plan, options, () => true);
+  assert.deepEqual(update, { "system.attributes.TheAware.options.0.value": true });
+  assert.deepEqual(warnings, [{ key: "US2E.Import.warning.relationship", data: { label: "Rival" } }]);
+  assert.deepEqual(plan.update, {});
+});
+
+test("resolveUpdate drops the ticks of a relationship attribute the actor does not have", () => {
+  const plan = { update: {}, relationships: { attribute: "TheAware", labels: ["Younger sibling"] } };
+  const { update, warnings } = resolveUpdate(plan, undefined, () => true);
+  assert.deepEqual(update, {});
+  assert.deepEqual(warnings, [{ key: "US2E.Import.warning.relationship", data: { label: "Younger sibling" } }]);
 });
