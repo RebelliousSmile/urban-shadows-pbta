@@ -1,0 +1,119 @@
+slug = "the-aware"
+name = "The Aware"
+characterName = "Alex (they/them)"
+demeanor = "Watchful"
+look = "Rain-soaked coat, notebook in hand"
+sessionNotes = "Session 1: the night market, a favour owed to the Tithe."
+game = "urban-shadows"
+description = "A mortal who has seen what the city hides and cannot look away."
+statsDetail = "Blood 0, Heart 1, Mind -1, Spirit 1."
+advancement = [{ label = "Take a new Aware move." }, { label = "Open a new mortal relationship.", checked = true }]
+endMove = "When you die, ask another PC to look after up to three mortal relationships."
+advancementCircles = ["mortalis", "night", "power", "wild"]
+markedCircles = ["mortalis"]
+laterAdvancement = [{ label = "Retire the character to safety." }, { label = "Change to another playbook." }]
+letItOut = ["Walk away from a scene unnoticed.", "Name the person who knows the answer."]
+intimacy = "When you share a moment of intimacy with someone, tell them one thing you fear losing."
+debts = ["Someone covered for you at work; you owe them.", "You kept a secret for someone; they owe you."]
+
+[stats]
+blood = 0
+heart = 1
+mind = -1
+spirit = 1
+mortalis = 1
+night = 0
+power = 1
+wild = -1
+
+[statuses]
+mortalis = 1
+night = 0
+power = 0
+wild = 0
+
+[attributes]
+corruption = 0
+mortalRelationships = ["younger-sibling", "loyal-significant-other", "struggling-best-friend"]
+
+[harm]
+armor = 0
+faint = 1
+serious = 2
+critical = 2
+
+[corruption]
+trigger = "When you ignore mortal commitments or relationships to deal with the supernatural, mark corruption."
+advances = [{ label = "Take +1 to any stat." }, { label = "Take a corruption move.", checked = true }, { label = "Retire the character as a Threat." }]
+moves = ["In Too Deep", "Free Agent"]
+track = 5
+
+[editorial.opening]
+heading = "Entre les mondes"
+paragraphs = ["Tu as vu ce que la ville cache et tu ne peux plus l’ignorer."]
+[editorial.playAdvice]
+heading = "Conseils de jeu"
+paragraphs = ["Fais compter chaque faveur et chaque relation mortelle."]
+[editorial.identity]
+heading = "Identité"
+paragraphs = ["Choisis les personnes qui te retiennent encore au monde ordinaire."]
+[editorial.progression]
+heading = "Progression"
+paragraphs = ["Tes choix de corruption et tes relations définissent ce que tu deviens."]
+
+[[moves]]
+name = "I Know a Guy"
+moveType = "playbook"
+description = "When you hit the streets to get what you need from a member of your Circle, roll with Heart instead."
+
+[[mortalRelationships]]
+key = "younger-sibling"
+label = "Younger sibling"
+description = "Relies on you for transportation and advice."
+
+[[mortalRelationships]]
+key = "loyal-significant-other"
+label = "Loyal significant other"
+description = "Keeps choosing you even when the city makes that dangerous."
+
+[[mortalRelationships]]
+key = "struggling-best-friend"
+label = "Struggling best friend"
+description = "Always gets into messy altercations."
+
+[[scars]]
+name = "Shattered"
+stat = "blood"
+modifier = -1
+
+[[creation]]
+label = "Choose three mortal relationships."
+options = [{ value = "younger-sibling", label = "Younger sibling" }, { value = "loyal-significant-other", label = "Loyal significant other" }, { value = "struggling-best-friend", label = "Struggling best friend" }]
+selection = { min = 3, max = 3 }
+attribute = "mortalRelationships"
+
+[[extras]]
+key = "notebook"
+label = "The notebook"
+text = "Where you write what you should not know."
+items = ["A name crossed out twice.", "An address you never visited."]
+
+[[extras]]
+key = "day-job"
+label = "Day job"
+text = "What still pays the rent."
+
+[[gear]]
+name = "A small apartment"
+
+[[gear]]
+name = "A used car"
+
+[[gear]]
+name = "A smartphone"
+
+[[gear]]
+name = "9mm Beretta"
+harm = 2
+range = ["near"]
+tags = ["loud", "concealable"]

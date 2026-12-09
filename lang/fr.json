@@ -306,6 +306,8 @@
             }
         },
         "CityHubSheets": {
+            "namePlaceholder": "Nom",
+            "emptyTables": "Rien ici pour le moment. Ajoutez des notes, des tables et des rumeurs pour ce hub.",
             "tabs": {
                 "tables": {
                     "label": "Tables et notes"
@@ -501,6 +503,32 @@
             "img": {
                 "name": "Utiliser l'image de connexion Urban Shadows 2e ?",
                 "hint": "Si activé : utilise l'image de connexion du module ; si désactivé : utilise l'image par défaut ou celle définie par l'utilisateur."
+            }
+        },
+        "Import": {
+            "button": "Importer un personnage",
+            "title": "Importer un personnage",
+            "help": "Importe un personnage écrit comme un document TOML de livret Urban Shadows (schema-pbta). Choisissez un fichier .toml ou collez son texte.",
+            "file": "Fichier TOML",
+            "text": "ou collez le texte TOML",
+            "submit": "Importer",
+            "success": "Personnage « {name} » importé.",
+            "warnings": "Personnage « {name} » importé avec des remarques : {list}",
+            "error": {
+                "invalid": "Ce document ne peut pas être importé : {errors}"
+            },
+            "warning": {
+                "playbookMissing": "aucun livret de slug « {slug} » dans le module, le personnage n'a pas de livret",
+                "stat": "caractéristique inconnue « {stat} » ignorée",
+                "corruption": "valeur de corruption « {value} » ignorée (un entier de 0 à 5 est attendu)",
+                "relationships": "les relations mortelles ne sont pas gérées pour le livret « {slug} »",
+                "relationship": "la relation mortelle « {label} » n'a pas été trouvée sur la fiche",
+                "attribute": "attribut « {attribute} » ignoré",
+                "moveReference": "référence de manœuvre « {ref} » ignorée (seules les manœuvres écrites dans le document sont importées)",
+                "moveType": "manœuvre « {name} » : type « {moveType} » inconnu, remplacé par « playbook »",
+                "moveCreated": "la manœuvre « {name} » n'est pas dans le compendium, créée à partir du document",
+                "field": "le champ « {path} » n'existe pas sur la fiche, valeur ignorée",
+                "ignored": "sections non importées : {sections}"
             }
         }
     }

@@ -5,10 +5,14 @@ import { UrbanShadowsActorSheetMixin } from "./sheets/actor-sheet.mjs";
 import { UrbanShadowsCityHubSheetMixin } from "./sheets/city-hub-sheet.mjs";
 import { CityHubModel } from "./data/cityHubModel.mjs";
 import { UrbanShadowsActorMixin } from "./documents/actor.mjs";
+import { registerImportButton } from "./import-export.mjs";
 
 // Make Urban Shadows helper functions available globally
 window.UrbanShadows = utils.UrbanShadows || {};
 window.UrbanShadows.migration = migrationUtils;
+
+// "Import character" button in the Actors directory (TOML playbook document)
+registerImportButton();
 
 Hooks.once("init", () => {
   // Urban Shadows ActorSheet Setup
@@ -231,7 +235,7 @@ Hooks.on("renderSettings", (app, html) => {
       {
         action: (ev) => {
           ev.preventDefault();
-          window.open("https://magpiegames.com/masks/", "_blank");
+          window.open("https://magpiegames.com/masks/", "_blank", "noopener,noreferrer");
         },
         iconClasses: ["fa-solid", "fa-book"],
         labelKey: "US2E.Settings.game.publisher.title",
@@ -241,7 +245,8 @@ Hooks.on("renderSettings", (app, html) => {
           ev.preventDefault();
           window.open(
             "https://github.com/philote/urban-shadows-pbta",
-            "_blank"
+            "_blank",
+            "noopener,noreferrer"
           );
         },
         iconClasses: ["fab", "fa-github"],
@@ -250,7 +255,7 @@ Hooks.on("renderSettings", (app, html) => {
       {
         action: (ev) => {
           ev.preventDefault();
-          window.open("https://ko-fi.com/ephson", "_blank");
+          window.open("https://ko-fi.com/ephson", "_blank", "noopener,noreferrer");
         },
         iconClasses: ["fa-solid", "fa-mug-hot"],
         labelKey: "US2E.Settings.game.kofi.title",

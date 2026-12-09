@@ -63,6 +63,11 @@ You can install the latest released version of the module by using this manifest
   - Gear
   - Roll tables
   - Brazilian Portuguese translation added by [Luiz paulo de souza fontes junior](https://github.com/LPfontes)
+- Character import from a TOML document: the **Import character** button of the Actors directory reads a
+  [schema-pbta](https://github.com/RebelliousSmile/schema-pbta) `urban-shadows-playbook` file (or pasted text) and creates a
+  character with its playbook, stats, look, demeanor, notes, Let it out abilities, debts, mortal relationships, moves and gear.
+  Playbook-level content (harm track, editorial text, creation questions, advancement lists…) is not character state
+  and is reported as "not imported" rather than guessed. An invalid document creates nothing.
 
 ## TODO
 - get ADVANCED MOVES working

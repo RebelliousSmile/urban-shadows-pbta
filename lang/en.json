@@ -306,6 +306,8 @@
             }
         },
         "CityHubSheets": {
+            "namePlaceholder": "Name",
+            "emptyTables": "Nothing here yet. Add notes, tables and rumors for this hub.",
             "tabs": {
                 "tables": {
                     "label": "Tables & notes"
@@ -501,6 +503,32 @@
             "img": {
                 "name": "Use the Urban Shadows 2e Login Image?",
                 "hint": "If set to true: use the module login img; if set to false: use the default or user set login image."
+            }
+        },
+        "Import": {
+            "button": "Import character",
+            "title": "Import a character",
+            "help": "Import a character written as an Urban Shadows playbook TOML document (schema-pbta). Choose a .toml file or paste its text.",
+            "file": "TOML file",
+            "text": "or paste the TOML text",
+            "submit": "Import",
+            "success": "Character \"{name}\" imported.",
+            "warnings": "Character \"{name}\" imported with remarks: {list}",
+            "error": {
+                "invalid": "This document cannot be imported: {errors}"
+            },
+            "warning": {
+                "playbookMissing": "no playbook with the slug \"{slug}\" in the module, the character has no playbook",
+                "stat": "unknown stat \"{stat}\" ignored",
+                "corruption": "corruption value \"{value}\" ignored (an integer from 0 to 5 is expected)",
+                "relationships": "mortal relationships are not supported for the playbook \"{slug}\"",
+                "relationship": "mortal relationship \"{label}\" was not found on the sheet",
+                "attribute": "attribute \"{attribute}\" ignored",
+                "moveReference": "move reference \"{ref}\" ignored (only moves written in the document are imported)",
+                "moveType": "move \"{name}\": unknown type \"{moveType}\", replaced by \"playbook\"",
+                "moveCreated": "move \"{name}\" is not in the compendium, created from the document",
+                "field": "field \"{path}\" is not on the sheet, value ignored",
+                "ignored": "sections not imported: {sections}"
             }
         }
     }

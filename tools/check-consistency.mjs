@@ -5,6 +5,7 @@
  *     must match the slug of a playbook in src/packs/playbooks/.
  *  2. lang/pt-br.json and lang/fr.json must match lang/en.json: exactly the same keys.
  *  3. Every JSON file under src/packs/ must parse.
+ *  4. Every "US2E.Import.*" key written in the import code must exist in lang/en.json.
  *
  * Exit code 1 when any check fails.
  */
@@ -56,6 +57,13 @@ for (const file of ["lang/pt-br.json", "lang/fr.json"]) {
   const other = new Set(flatten(JSON.parse(readFileSync(file, "utf8"))));
   for (const key of en) if (!other.has(key)) errors.push(`${file} is missing key "${key}"`);
   for (const key of other) if (!en.has(key)) errors.push(`lang/en.json is missing key "${key}" (present in ${file})`);
+}
+
+// 4. Keys used by the character import (written as literals, so a typo would only show up in game)
+for (const file of ["module/import/character-import.mjs", "module/import-export.mjs"]) {
+  for (const [, key] of readFileSync(file, "utf8").matchAll(/"(US2E\.Import\.[\w.]+)"/g)) {
+    if (!en.has(key)) errors.push(`${file} uses "${key}", which is missing from lang/en.json`);
+  }
 }
 
 if (errors.length) {

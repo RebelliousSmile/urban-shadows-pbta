@@ -306,6 +306,8 @@
             }
         },
         "CityHubSheets": {
+            "namePlaceholder": "Nome",
+            "emptyTables": "Nada aqui ainda. Adicione notas, tabelas e rumores para este hub.",
             "tabs": {
                 "tables": {
                     "label": "Tabelas e Notas"
@@ -501,6 +503,32 @@
             "img": {
                 "name": "Usar a Imagem de Login de Urban Shadows 2e?",
                 "hint": "Se verdadeiro: usa a imagem de login do módulo; se falso: usa a imagem padrão ou a definida pelo usuário."
+            }
+        },
+        "Import": {
+            "button": "Importar personagem",
+            "title": "Importar um personagem",
+            "help": "Importa um personagem escrito como um documento TOML de cartilha de Urban Shadows (schema-pbta). Escolha um arquivo .toml ou cole o texto.",
+            "file": "Arquivo TOML",
+            "text": "ou cole o texto TOML",
+            "submit": "Importar",
+            "success": "Personagem \"{name}\" importado.",
+            "warnings": "Personagem \"{name}\" importado com observações: {list}",
+            "error": {
+                "invalid": "Este documento não pode ser importado: {errors}"
+            },
+            "warning": {
+                "playbookMissing": "nenhuma cartilha com o slug \"{slug}\" no módulo, o personagem fica sem cartilha",
+                "stat": "atributo desconhecido \"{stat}\" ignorado",
+                "corruption": "valor de corrupção \"{value}\" ignorado (espera-se um inteiro de 0 a 5)",
+                "relationships": "as relações mortais não são suportadas para a cartilha \"{slug}\"",
+                "relationship": "a relação mortal \"{label}\" não foi encontrada na ficha",
+                "attribute": "atributo \"{attribute}\" ignorado",
+                "moveReference": "referência de movimento \"{ref}\" ignorada (só os movimentos escritos no documento são importados)",
+                "moveType": "movimento \"{name}\": tipo \"{moveType}\" desconhecido, substituído por \"playbook\"",
+                "moveCreated": "o movimento \"{name}\" não está no compêndio, criado a partir do documento",
+                "field": "o campo \"{path}\" não existe na ficha, valor ignorado",
+                "ignored": "seções não importadas: {sections}"
             }
         }
     }

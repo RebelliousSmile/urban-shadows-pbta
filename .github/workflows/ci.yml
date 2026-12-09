@@ -29,5 +29,10 @@ jobs:
           npm run build
           git diff --exit-code -- css/
 
+      - name: Build the schema-pbta codec and check module/vendor/ is up to date
+        run: |
+          npm run build:vendor
+          git diff --exit-code -- module/vendor/
+
       - name: Build packs
         run: npm run pullJSONtoLDB
