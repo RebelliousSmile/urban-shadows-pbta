@@ -7,7 +7,9 @@
     "watch": "sass src/scss/urban-shadows-pbta.scss css/urban-shadows-pbta.css --style=expanded --source-map --watch",
     "pushLDBtoJSON": "node ./tools/pushLDBtoJSON.mjs",
     "pullJSONtoLDB": "node ./tools/pullJSONtoLDB.mjs",
-    "createSymlinks": "node ./tools/create-symlinks.mjs"
+    "createSymlinks": "node ./tools/create-symlinks.mjs",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "check": "node tools/check-consistency.mjs"
   },
   "browserslist": [
     "last 3 versions"
@@ -19,7 +21,7 @@
     "@foundryvtt/foundryvtt-cli": "^1.0.3",
     "dotenv": "^16.4.5",
     "globals": "^15.13.0",
-    "sass": "^1.53.0"
+    "sass": "^1.109.0"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.53.0"
