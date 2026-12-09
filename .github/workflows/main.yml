@@ -45,7 +45,7 @@ env:
 
   # The URL to the module archive associated with the module release being
   # processed by this workflow.
-  release_module_url: "https://github.com/${{github.repository}}/releases/download/${{github.event.release.tag_name}}/module.zip"
+  release_module_url: "https://github.com/${{github.repository}}/releases/download/${{ github.event.release.tag_name || inputs.tag }}/module.zip"
 
 
 on:
@@ -61,6 +61,16 @@ on:
   release:
     types: [published]
 
+  # Manual run: builds module.json + module.zip for an EXISTING release tag
+  # (e.g. "2.1.4") and attaches them to that release. Useful when the
+  # `release` event did not trigger the workflow.
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag to build and attach files to (e.g. 2.1.4)"
+        required: true
+        type: string
+
 
 jobs:
   build:
@@ -71,18 +81,16 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.tag }}
 
 
-      # Extract version embedded in the tag.
-      # This step expects the tag to be one of the following formats:
-      #   - "v<major>.<minor>.<patch>" (e.g., "v1.2.3")
-      #   - "<major>.<minor>.<patch>"  (e.g., "1.2.3")
-      #
-      # The version will be used by later steps to fill in the value for the
-      # "version" key required for a valid module manifest.
+      # Version embedded in the tag: "v1.2.3" or "1.2.3" -> "1.2.3".
       - name: Extract Version From Tag
         id: get_version
-        uses: battila7/get-version-action@v2
+        run: |
+          TAG="${{ github.event.release.tag_name || inputs.tag }}"
+          echo "version-without-v=${TAG#v}" >> "$GITHUB_OUTPUT"
 
 
       # Modify "module.json" with values specific to the release.
@@ -145,10 +153,10 @@ jobs:
         uses: ncipollo/release-action@v1
         with:
           allowUpdates: true
-          name: ${{ github.event.release.name }}
-          draft: ${{ github.event.release.unpublished }}
-          prerelease: ${{ github.event.release.prerelease }}
+          omitNameDuringUpdate: true
+          omitBodyDuringUpdate: true
+          omitDraftDuringUpdate: true
+          omitPrereleaseDuringUpdate: true
           token: ${{ secrets.GITHUB_TOKEN }}
           artifacts: './module.json, ./module.zip'
-          tag: ${{ github.event.release.tag_name }}
-          body: ${{ github.event.release.body }}
+          tag: ${{ github.event.release.tag_name || inputs.tag }}
