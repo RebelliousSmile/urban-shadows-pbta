@@ -114,13 +114,6 @@ async function migrateActorAssets() {
       actorUpdates["prototypeToken.texture.src"] = updateAssetPath(actor.prototypeToken.texture.src);
     }
 
-    // Special handling for city hub header backgrounds
-    if (actor.type === "urban-shadows-pbta.city-hub" && actor.system?.headerBackground) {
-      if (needsPathUpdate(actor.system.headerBackground)) {
-        actorUpdates["system.headerBackground"] = updateAssetPath(actor.system.headerBackground);
-      }
-    }
-
     if (Object.keys(actorUpdates).length > 0) {
       updates.push({ _id: actor.id, ...actorUpdates });
     }
@@ -293,10 +286,6 @@ export async function dryRunMigration() {
 
     if (actor.prototypeToken?.texture?.src && needsPathUpdate(actor.prototypeToken.texture.src)) {
       issues.push(`prototypeToken.texture.src: ${actor.prototypeToken.texture.src} -> ${updateAssetPath(actor.prototypeToken.texture.src)}`);
-    }
-
-    if (actor.type === "urban-shadows-pbta.city-hub" && actor.system?.headerBackground && needsPathUpdate(actor.system.headerBackground)) {
-      issues.push(`system.headerBackground: ${actor.system.headerBackground} -> ${updateAssetPath(actor.system.headerBackground)}`);
     }
 
     if (issues.length > 0) {

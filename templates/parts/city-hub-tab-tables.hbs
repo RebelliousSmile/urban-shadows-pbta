@@ -7,5 +7,7 @@
             {{#if result.label}}<label class="cell__title">{{result.label}}</label>{{/if}}
             {{editor result.enriched target=(concat "system.details" key "value" join=".") button=true owner=@root.owner editable=@root.editable engine="prosemirror" collaborate=false}}
         </div>
+    {{else}}
+        <p class="notes">{{localize "US2E.CityHubSheets.emptyTables"}}</p>
     {{/each}}
 </div>
