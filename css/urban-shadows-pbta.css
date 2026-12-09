@@ -64,6 +64,9 @@
 .pbta.sheet .sheet-tabs.tabs > a.item:hover, .pbta.sheet .sheet-tabs.tabs > a.item:focus {
   background-color: #434343;
   color: #ffffff;
+  text-shadow: 0 0 0.6px currentcolor, 0 0 0.6px currentcolor;
+}
+.pbta.sheet .sheet-tabs.tabs > a.item.active, .pbta.sheet .sheet-tabs.tabs > a.item.active:hover, .pbta.sheet .sheet-tabs.tabs > a.item.active:focus {
   font-weight: bold;
 }
 .pbta.sheet .sheet-tabs.tabs > a.item:focus-visible {
