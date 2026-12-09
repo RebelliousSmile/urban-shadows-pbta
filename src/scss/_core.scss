@@ -85,7 +85,21 @@
         &:focus {
             background-color: colors.$c-hover;
             color: colors.$c-white;
+            // Bold without changing the width: a real bold widens the tab and shifts the row
+            // each time the focus moves from one tab to the next.
+            text-shadow: 0 0 0.6px currentcolor, 0 0 0.6px currentcolor;
+        }
+
+        &.active,
+        &.active:hover,
+        &.active:focus {
             font-weight: bold;
+        }
+
+        &:focus-visible {
+            // Inside the tab (the bar clips an outer outline), against the edge: the tab has only 4px of padding. A focused tab always has the dark hover fill.
+            outline: 2px solid colors.$c-white;
+            outline-offset: -2px;
         }
     }
 

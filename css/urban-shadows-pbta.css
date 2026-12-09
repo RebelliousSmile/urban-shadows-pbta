@@ -1,10 +1,5 @@
 @charset "UTF-8";
 /* Colors */
-.pbta.sheet {
-  /* Stats */
-  /* Tabs */
-  /* Description Tab */
-}
 .pbta.sheet .window-header {
   background-color: rgb(27, 3, 40);
   border-bottom: 2px groove rgba(199, 189, 200, 0.2);
@@ -23,6 +18,9 @@
   unicode-bidi: embed;
   direction: rtl;
   text-align: left;
+}
+.pbta.sheet {
+  /* Stats */
 }
 .pbta.sheet .sheet-attributes {
   position: relative;
@@ -44,6 +42,9 @@
 .pbta.sheet .cell__title {
   color: #602C63;
 }
+.pbta.sheet {
+  /* Tabs */
+}
 .pbta.sheet .tabs {
   border-bottom: 2px solid rgb(27, 3, 40);
 }
@@ -63,7 +64,14 @@
 .pbta.sheet .sheet-tabs.tabs > a.item:hover, .pbta.sheet .sheet-tabs.tabs > a.item:focus {
   background-color: #434343;
   color: #ffffff;
+  text-shadow: 0 0 0.6px currentcolor, 0 0 0.6px currentcolor;
+}
+.pbta.sheet .sheet-tabs.tabs > a.item.active, .pbta.sheet .sheet-tabs.tabs > a.item.active:hover, .pbta.sheet .sheet-tabs.tabs > a.item.active:focus {
   font-weight: bold;
+}
+.pbta.sheet .sheet-tabs.tabs > a.item:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -2px;
 }
 .pbta.sheet .sheet-attributes-top {
   padding: 0;
@@ -71,6 +79,9 @@
 }
 .pbta.sheet .sheet-attributes-top .cell--attributes-top .cell {
   padding-top: 5px;
+}
+.pbta.sheet {
+  /* Description Tab */
 }
 .pbta.sheet .description .sheet-tab {
   display: flex;
@@ -239,8 +250,6 @@
 .vtt div[id^=PbtaActorSheet],
 .vtt div[id^=UrbanShadowsActorSheet-Actor] {
   /* Colors */
-  /* Stats */
-  /* Advancements */
 }
 .vtt div[id^=PbtaActorSheet] .sheet-header__fields .sheet-playbook .view-playbook,
 .vtt div[id^=PbtaActorSheet] .sheet-header__fields .sheet-playbook [data-action=advancement],
@@ -252,6 +261,10 @@
 .vtt div[id^=UrbanShadowsActorSheet-Actor] .sheet-wrapper .sheet-header {
   margin-bottom: 4px;
   min-height: unset;
+}
+.vtt div[id^=PbtaActorSheet],
+.vtt div[id^=UrbanShadowsActorSheet-Actor] {
+  /* Stats */
 }
 .vtt div[id^=PbtaActorSheet] .sheet-attributes-top .cell--attributes-top .cell ul, .vtt div[id^=PbtaActorSheet] .sheet-attributes-top .cell--attributes-top .cell ol,
 .vtt div[id^=UrbanShadowsActorSheet-Actor] .sheet-attributes-top .cell--attributes-top .cell ul,
@@ -298,6 +311,12 @@
   right: 0;
   text-align: center;
 }
+.vtt div[id^=PbtaActorSheet] .playbook-attributes .pb-empty,
+.vtt div[id^=UrbanShadowsActorSheet-Actor] .playbook-attributes .pb-empty {
+  padding: 1rem;
+  font-style: italic;
+  opacity: 0.7;
+}
 .vtt div[id^=PbtaActorSheet] .advancements .advancements-top,
 .vtt div[id^=UrbanShadowsActorSheet-Actor] .advancements .advancements-top {
   display: flex;
@@ -308,6 +327,10 @@
 .vtt div[id^=PbtaActorSheet] .advancements .advancements-top > *,
 .vtt div[id^=UrbanShadowsActorSheet-Actor] .advancements .advancements-top > * {
   flex: 1;
+}
+.vtt div[id^=PbtaActorSheet],
+.vtt div[id^=UrbanShadowsActorSheet-Actor] {
+  /* Advancements */
 }
 .vtt div[id^=PbtaActorSheet] .cell--attr-harm ul.cell__checkboxes label:nth-child(1),
 .vtt div[id^=UrbanShadowsActorSheet-Actor] .cell--attr-harm ul.cell__checkboxes label:nth-child(1) {
@@ -329,10 +352,12 @@
 }
 .vtt div[id^=PbtaActorOtherSheet] {
   /* Colors */
-  /* Stats */
 }
 .vtt div[id^=PbtaActorOtherSheet] .sheet-playbook {
   display: none;
+}
+.vtt div[id^=PbtaActorOtherSheet] {
+  /* Stats */
 }
 .vtt div[id^=PbtaActorOtherSheet] .sheet-attributes .cell--stats .stat {
   max-width: 200px;
@@ -459,5 +484,3 @@
 .vtt .npc .description .sheet-tab .look .editor-content, .vtt .npc .description .sheet-tab .demeanor .editor-content, .vtt .npc .description .sheet-tab .information .editor-content, .vtt .npc .description .sheet-tab .debts .editor-content {
   min-height: 75px;
 }
-
-/*# sourceMappingURL=urban-shadows-pbta.css.map */

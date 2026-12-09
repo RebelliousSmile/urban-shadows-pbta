@@ -24,17 +24,7 @@
         "CharacterSheets": {
             "advancementsTab": "Avanços",
             "playbookTab": "Manual",
-            "rollResults": {
-                "complications": "Complicações",
-                "partialSuccess": "Sucesso Parcial",
-                "success": "Sucesso",
-                "critical": "Crítico"
-            },
-            "shiftStats": {
-                "label": "Alterar Atributos",
-                "statLabel": "Atributo",
-                "statsLabel": "Atributos"
-            },
+            "noPlaybook": "Escolha um manual na lista no topo da ficha para exibir seus campos.",
             "stats": {
                 "blood": "Sangue",
                 "heart": "Coração",
@@ -45,9 +35,7 @@
                 "power": "Poder",
                 "wild": "Limiar"
             },
-            "statToggle": "Alternar Atributo",
             "details": {
-                "biographyLabel": "Biografia",
                 "lookLabel": "Visual",
                 "demeanorLabel": "Comportamento",
                 "questionsLabel": "Perguntas",
@@ -56,8 +44,6 @@
             "moveTypes": {
                 "basicLabel": "Movimentos Básicos",
                 "playbookLabel": "Movimentos do Manual",
-                "basicMovesLabel": "Movimentos Básicos",
-                "playbookMovesLabel": "Movimentos do Manual",
                 "debtMovesLabel": "Movimentos de Dívida",
                 "circleMovesLabel": "Movimentos de Círculo",
                 "cityMovesLabel": "Movimentos de Cidade",
@@ -66,8 +52,7 @@
                 "spellsLabel": "Feitiços"
             },
             "equipmentTypes": {
-                "gearLabel": "Equipamento",
-                "debtLabel": "Dívida"
+                "gearLabel": "Equipamento"
             },
             "Attributes": {
                 "harm": {
@@ -105,7 +90,7 @@
                         }
                     }
                 },
-               "corruption": {
+                "corruption": {
                     "label": "Corrupção",
                     "description": "Gatilho de Corrupção: "
                 },
@@ -211,12 +196,6 @@
                     },
                     "Harbor": {
                         "label": "SEU PORTO"
-                    },
-                    "HarborAdvantages": {
-                        "description": "ESCOLHA 2 VANTAGENS:"
-                    },
-                    "HarborDangers": {
-                        "description": "ESCOLHA 2 PERIGOS:"
                     }
                 },
                 "TheVeteran": {
@@ -252,26 +231,10 @@
                     }
                 }
             },
-            "attr": {
-                "xpLabel": "Experiência",
-                "injuryLabel": "Ferimento",
-                "coinLabel": "Moeda",
-                "conditions": {
-                    "label": "Condições",
-                    "description": "Descrição das Condições",
-                    "options": {
-                        "0": "Cansado",
-                        "1": "Assustado",
-                        "2": "Ferido",
-                        "3": "Irritado",
-                        "4": "Confuso"
-                    }
-                }
-            },
-            "scar":{
+            "scar": {
                 "shattered": "Abalado",
                 "crushed": "Despedaçado",
-                "fractured":"Fragmentado",
+                "fractured": "Fragmentado",
                 "broken": "Derrotado"
             }
         },
@@ -305,6 +268,8 @@
             }
         },
         "CityHubSheets": {
+            "namePlaceholder": "Nome",
+            "emptyTables": "Nada aqui ainda. Adicione notas, tabelas e rumores para este hub.",
             "tabs": {
                 "tables": {
                     "label": "Tabelas e Notas"
@@ -326,7 +291,6 @@
             },
             "details": {
                 "descriptionLabel": "Descrição",
-                "atmosphereLabel": "Atmosfera",
                 "notesLabel": "Notas"
             },
             "moveTypes": {
@@ -337,13 +301,6 @@
             }
         },
         "NPCSheets": {
-            "attr": {
-                "factionLabel": "Facção",
-                "injuryLabel": "Ferimento",
-                "flyLabel": "Pode Voar?",
-                "ageLabel": "Idade"
-            },
-            "lootLabel": "Espólio",
             "attributes": {
                 "harmCapacityLabel": "Capacidade de Ferimento",
                 "statusLabel": "Status",
@@ -354,7 +311,6 @@
                 "vulnerabilitiesLabel": "Vulnerabilidades"
             },
             "details": {
-                "biographyLabel": "Biografia",
                 "lookLabel": "Visual",
                 "demeanorLabel": "Comportamento",
                 "informationLabel": "Informação",
@@ -363,12 +319,10 @@
                 "notesLabel": "Notas"
             },
             "moveTypes": {
-                "basicLabel": "Movimentos Básicos",
                 "npcMovesLabel": "Movimentos de NPC"
             },
             "equipmentTypes": {
-                "gearLabel": "Equipamento",
-                "debtLabel": "Dívida"
+                "gearLabel": "Equipamento"
             },
             "circleOptions": {
                 "mortalisLabel": "Mortalis",

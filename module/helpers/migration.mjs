@@ -16,7 +16,7 @@ const TARGET_VERSION = "2.0.0";
  * Asset path mapping from old paths to new paths
  * Based on asset reorganization from root-level to organized /assets/ structure
  */
-const ASSET_PATH_MAPPINGS = {
+export const ASSET_PATH_MAPPINGS = {
   // Gear icons moved from assets/icons/gear/ to assets/cc-assets/gear/
   "assets/icons/gear/": "assets/cc-assets/gear/",
 
@@ -114,13 +114,6 @@ async function migrateActorAssets() {
       actorUpdates["prototypeToken.texture.src"] = updateAssetPath(actor.prototypeToken.texture.src);
     }
 
-    // Special handling for city hub header backgrounds
-    if (actor.type === "urban-shadows-pbta.city-hub" && actor.system?.headerBackground) {
-      if (needsPathUpdate(actor.system.headerBackground)) {
-        actorUpdates["system.headerBackground"] = updateAssetPath(actor.system.headerBackground);
-      }
-    }
-
     if (Object.keys(actorUpdates).length > 0) {
       updates.push({ _id: actor.id, ...actorUpdates });
     }
@@ -192,7 +185,7 @@ async function migrateSceneAssets() {
 /**
  * Check if an asset path needs updating
  */
-function needsPathUpdate(path) {
+export function needsPathUpdate(path) {
   if (!path || typeof path !== "string") return false;
 
   // Normalize path to check for old patterns
@@ -217,7 +210,7 @@ function needsPathUpdate(path) {
 /**
  * Update an asset path from old to new format
  */
-function updateAssetPath(oldPath) {
+export function updateAssetPath(oldPath) {
   if (!oldPath || typeof oldPath !== "string") return oldPath;
 
   const modulePrefix = "modules/urban-shadows-pbta/";
@@ -293,10 +286,6 @@ export async function dryRunMigration() {
 
     if (actor.prototypeToken?.texture?.src && needsPathUpdate(actor.prototypeToken.texture.src)) {
       issues.push(`prototypeToken.texture.src: ${actor.prototypeToken.texture.src} -> ${updateAssetPath(actor.prototypeToken.texture.src)}`);
-    }
-
-    if (actor.type === "urban-shadows-pbta.city-hub" && actor.system?.headerBackground && needsPathUpdate(actor.system.headerBackground)) {
-      issues.push(`system.headerBackground: ${actor.system.headerBackground} -> ${updateAssetPath(actor.system.headerBackground)}`);
     }
 
     if (issues.length > 0) {

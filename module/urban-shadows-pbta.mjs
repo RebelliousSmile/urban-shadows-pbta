@@ -5,6 +5,7 @@ import { UrbanShadowsActorSheetMixin } from "./sheets/actor-sheet.mjs";
 import { UrbanShadowsCityHubSheetMixin } from "./sheets/city-hub-sheet.mjs";
 import { CityHubModel } from "./data/cityHubModel.mjs";
 import { UrbanShadowsActorMixin } from "./documents/actor.mjs";
+import { makeTabsKeyboardAccessible } from "./helpers/tabs.mjs";
 
 // Make Urban Shadows helper functions available globally
 window.UrbanShadows = utils.UrbanShadows || {};
@@ -113,8 +114,6 @@ Hooks.once("ready", async function () {
         );
         if (response.error) {
           ui.notifications.error(response.error);
-        } else if (!response) {
-          game.world.updateSource(response);
         }
       } catch (e) {
         return ui.notifications.error(e);
@@ -149,11 +148,9 @@ Hooks.once("ready", async function () {
         );
         if (response.error) {
           ui.notifications.error(response.error);
-        } else if (!response) {
-          game.world.updateSource(response);
         }
       } catch (e) {
-        return ui.notifications.error(e);
+        ui.notifications.error(e);
       }
     }
   }
@@ -162,67 +159,20 @@ Hooks.once("ready", async function () {
   await migrateWorldData();
 });
 
-Hooks.on("renderActorSheet", async (app, html) => {
-  // Update Stat Scar labels
+/** Scar wording shown next to each stat's toggle, by stat. */
+const SCAR_LABELS = { blood: "shattered", heart: "crushed", mind: "fractured", spirit: "broken" };
 
-  // Blood
-  const bloodToggleInput = html[0].querySelector(
-    'li.stat > label.cell__title[for="system.stats.blood.value"] ~ label.stat-toggle.checkbox input'
-  );
-
-  if (bloodToggleInput) {
-    const parentLabel = bloodToggleInput.parentElement;
-    const textNode = Array.from(parentLabel.childNodes).find(
+Hooks.on("renderActorSheet", (app, html) => {
+  makeTabsKeyboardAccessible(html[0]);
+  if (app.actor?.type !== "character") return;
+  for (const [stat, scar] of Object.entries(SCAR_LABELS)) {
+    const toggle = html[0].querySelector(
+      `li.stat > label.cell__title[for="system.stats.${stat}.value"] ~ label.stat-toggle.checkbox input`
+    );
+    const textNode = Array.from(toggle?.parentElement.childNodes ?? []).find(
       (node) => node.nodeType === Node.TEXT_NODE
     );
-    if (textNode) {
-      textNode.nodeValue =  game.i18n.localize("US2E.CharacterSheets.scar.shattered");
-    }
-  }
-
-  // Heart
-  const heartToggleInput = html[0].querySelector(
-    'li.stat > label.cell__title[for="system.stats.heart.value"] ~ label.stat-toggle.checkbox input'
-  );
-
-  if (heartToggleInput) {
-    const parentLabel = heartToggleInput.parentElement;
-    const textNode = Array.from(parentLabel.childNodes).find(
-      (node) => node.nodeType === Node.TEXT_NODE
-    );
-    if (textNode) {
-      textNode.nodeValue = game.i18n.localize("US2E.CharacterSheets.scar.crushed");
-    }
-  }
-
-  // Mind
-  const mindToggleInput = html[0].querySelector(
-    'li.stat > label.cell__title[for="system.stats.mind.value"] ~ label.stat-toggle.checkbox input'
-  );
-
-  if (mindToggleInput) {
-    const parentLabel = mindToggleInput.parentElement;
-    const textNode = Array.from(parentLabel.childNodes).find(
-      (node) => node.nodeType === Node.TEXT_NODE
-    );
-    if (textNode) {
-      textNode.nodeValue = game.i18n.localize("US2E.CharacterSheets.scar.fractured");
-    }
-  }
-
-  // Spirit
-  const spiritToggleInput = html[0].querySelector(
-    'li.stat > label.cell__title[for="system.stats.spirit.value"] ~ label.stat-toggle.checkbox input'
-  );
-
-  if (spiritToggleInput) {
-    const parentLabel = spiritToggleInput.parentElement;
-    const textNode = Array.from(parentLabel.childNodes).find(
-      (node) => node.nodeType === Node.TEXT_NODE
-    );
-    if (textNode) {
-      textNode.nodeValue = game.i18n.localize("US2E.CharacterSheets.scar.broken");
-    }
+    if (textNode) textNode.nodeValue = game.i18n.localize(`US2E.CharacterSheets.scar.${scar}`);
   }
 });
 
@@ -235,7 +185,7 @@ Hooks.on("renderSettings", (app, html) => {
       {
         action: (ev) => {
           ev.preventDefault();
-          window.open("https://magpiegames.com/masks/", "_blank");
+          window.open("https://magpiegames.com/masks/", "_blank", "noopener,noreferrer");
         },
         iconClasses: ["fa-solid", "fa-book"],
         labelKey: "US2E.Settings.game.publisher.title",
@@ -245,7 +195,8 @@ Hooks.on("renderSettings", (app, html) => {
           ev.preventDefault();
           window.open(
             "https://github.com/philote/urban-shadows-pbta",
-            "_blank"
+            "_blank",
+            "noopener,noreferrer"
           );
         },
         iconClasses: ["fab", "fa-github"],
@@ -254,7 +205,7 @@ Hooks.on("renderSettings", (app, html) => {
       {
         action: (ev) => {
           ev.preventDefault();
-          window.open("https://ko-fi.com/ephson", "_blank");
+          window.open("https://ko-fi.com/ephson", "_blank", "noopener,noreferrer");
         },
         iconClasses: ["fa-solid", "fa-mug-hot"],
         labelKey: "US2E.Settings.game.kofi.title",
@@ -282,49 +233,27 @@ Hooks.on("renderSettings", (app, html) => {
     }
   );
 
-  // --- Version Specific Logic (Reusable) ---
-  if (game.release.generation >= 13) {
-    // V13+ Logic: Insert after the "Documentation" section
-    const documentationSection = html.querySelector("section.documentation");
-    if (documentationSection) {
-      // Create section wrapper
-      const section = document.createElement("section");
-      section.classList.add(MODULE_CONFIG.sectionClass, "flexcol");
+  // Insert before the "Documentation" section
+  const documentationSection = html.querySelector("section.documentation");
+  if (documentationSection) {
+    // Create section wrapper
+    const section = document.createElement("section");
+    section.classList.add(MODULE_CONFIG.sectionClass, "flexcol");
 
-      const divider = document.createElement("h4");
-      divider.classList.add("divider");
-      divider.textContent = game.i18n.localize(MODULE_CONFIG.headingKey);
+    const divider = document.createElement("h4");
+    divider.classList.add("divider");
+    divider.textContent = game.i18n.localize(MODULE_CONFIG.headingKey);
 
-      // Append divider and buttons to section
-      section.append(divider, ...buttons);
+    // Append divider and buttons to section
+    section.append(divider, ...buttons);
 
-      // Insert section before documentation
-      documentationSection.before(section);
-    } else {
-      console.warn(
-        `${game.i18n.localize(
-          MODULE_CONFIG.headingKey
-        )} | Could not find 'section.documentation' in V13 settings panel.`
-      );
-    }
+    // Insert section before documentation
+    documentationSection.before(section);
   } else {
-    // V12 Logic: Insert after the "Game Settings" section
-    const gameSettingsSection = html[0].querySelector("#settings-game");
-    if (gameSettingsSection) {
-      const header = document.createElement("h2");
-      header.innerText = game.i18n.localize(MODULE_CONFIG.headingKey);
-
-      const settingsDiv = document.createElement("div");
-      settingsDiv.append(...buttons);
-
-      // Insert the header and the div containing buttons after the game settings section
-      gameSettingsSection.after(header, settingsDiv);
-    } else {
-      console.warn(
-        `${game.i18n.localize(
-          MODULE_CONFIG.headingKey
-        )} | Could not find '#settings-game' section in V12 settings panel.`
-      );
-    }
+    console.warn(
+      `${game.i18n.localize(
+        MODULE_CONFIG.headingKey
+      )} | Could not find 'section.documentation' in settings panel.`
+    );
   }
 });
