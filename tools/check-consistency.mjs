@@ -3,7 +3,7 @@
  *
  *  1. Every string `playbook: "<slug>"` in module/helpers/pbta-config.mjs
  *     must match the slug of a playbook in src/packs/playbooks/.
- *  2. lang/en.json and lang/pt-br.json must define exactly the same keys.
+ *  2. lang/pt-br.json and lang/fr.json must match lang/en.json: exactly the same keys.
  *  3. Every JSON file under src/packs/ must parse.
  *
  * Exit code 1 when any check fails.
@@ -52,9 +52,11 @@ if (slugs.size === 0) errors.push("no playbook slug found in src/packs/playbooks
 
 // 2. Language parity
 const en = new Set(flatten(JSON.parse(readFileSync("lang/en.json", "utf8"))));
-const pt = new Set(flatten(JSON.parse(readFileSync("lang/pt-br.json", "utf8"))));
-for (const key of en) if (!pt.has(key)) errors.push(`lang/pt-br.json is missing key "${key}"`);
-for (const key of pt) if (!en.has(key)) errors.push(`lang/en.json is missing key "${key}"`);
+for (const file of ["lang/pt-br.json", "lang/fr.json"]) {
+  const other = new Set(flatten(JSON.parse(readFileSync(file, "utf8"))));
+  for (const key of en) if (!other.has(key)) errors.push(`${file} is missing key "${key}"`);
+  for (const key of other) if (!en.has(key)) errors.push(`lang/en.json is missing key "${key}" (present in ${file})`);
+}
 
 if (errors.length) {
   console.error(errors.map((e) => `✗ ${e}`).join("\n"));
