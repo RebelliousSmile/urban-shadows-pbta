@@ -1,0 +1,460 @@
+{
+    "TYPES.Actor.city-hub": "Hub urbain",
+    "US2E": {
+        "SheetConfig": {
+            "character": "Fiche de personnage Urban Shadows",
+            "cityHub": "Fiche de hub urbain Urban Shadows"
+        },
+        "Config": {
+            "rollResults": {
+                "miss": {
+                    "label": "Échec"
+                },
+                "weakHit": {
+                    "label": "Réussite partielle"
+                },
+                "strongHit": {
+                    "label": "Réussite totale"
+                }
+            },
+            "statToggle": {
+                "label": "Séquelle"
+            }
+        },
+        "CharacterSheets": {
+            "advancementsTab": "Évolutions",
+            "playbookTab": "Livret",
+            "noPlaybook": "Choisissez un livret dans la liste en haut de la fiche pour afficher ses champs.",
+            "stats": {
+                "blood": "Sang",
+                "heart": "Cœur",
+                "mind": "Esprit",
+                "spirit": "Âme",
+                "mortalis": "Mortels",
+                "night": "Nocturnes",
+                "power": "Éveillés",
+                "wild": "Indomptés"
+            },
+            "details": {
+                "lookLabel": "Apparence",
+                "demeanorLabel": "Attitude",
+                "questionsLabel": "Questions",
+                "notesLabel": "Notes"
+            },
+            "moveTypes": {
+                "basicLabel": "Manœuvres de base",
+                "playbookLabel": "Manœuvres du livret",
+                "debtMovesLabel": "Manœuvres de dette",
+                "circleMovesLabel": "Manœuvres de cercle",
+                "cityMovesLabel": "Manœuvres de la ville",
+                "hubMovesLabel": "Manœuvres de hub",
+                "corruptionMovesLabel": "Manœuvres de corruption",
+                "spellsLabel": "Sorts"
+            },
+            "equipmentTypes": {
+                "gearLabel": "Équipement"
+            },
+            "Attributes": {
+                "harm": {
+                    "label": "Blessures",
+                    "options": {
+                        "0": {
+                            "label": "Protection"
+                        },
+                        "1": {
+                            "label": "Légères"
+                        },
+                        "2": {
+                            "label": "Graves"
+                        },
+                        "3": {
+                            "label": "Critiques"
+                        }
+                    }
+                },
+                "advancement": {
+                    "label": "Progression",
+                    "description": "Quand vous avez coché les quatre, effacez et évoluez",
+                    "options": {
+                        "0": {
+                            "label": "Mortels"
+                        },
+                        "1": {
+                            "label": "Nocturnes"
+                        },
+                        "2": {
+                            "label": "Éveillés"
+                        },
+                        "3": {
+                            "label": "Indomptés"
+                        }
+                    }
+                },
+                "corruption": {
+                    "label": "Corruption",
+                    "description": "Déclencheur de corruption : "
+                },
+                "trauma": {
+                    "label": "Traumatisme",
+                    "description": "Quand vous assistez à une scène de violence ou de victimisation sans rien faire, cochez traumatisme et corruption."
+                },
+                "web": {
+                    "label": "Votre toile",
+                    "description": "Ceux qui sont pris dans votre toile :"
+                },
+                "letItOut": {
+                    "label": "Capacités « Lâcher la bête »"
+                },
+                "debts": {
+                    "label": "Dettes"
+                },
+                "advancements": {
+                    "label": "Évolutions",
+                    "description": "Disponibles au début de la partie :"
+                },
+                "expertAdvancements": {
+                    "label": "Évolutions d'expert",
+                    "description": "Après cinq évolutions, vous pouvez choisir :"
+                },
+                "corruptionAdvances": {
+                    "label": "Évolutions de corruption",
+                    "description": "La corruption représente la glissade de votre personnage vers les pires aspects de sa nature. À mesure que votre corruption augmente, vos pouvoirs ne font que croître..."
+                }
+            },
+            "Playbooks": {
+                "TheAWARE": {
+                    "MortalRelationships": {
+                        "label": "Relations mortelles (choisissez-en 3) :"
+                    }
+                },
+                "TheFae": {
+                    "Powers": {
+                        "label": "POUVOIRS FÉERIQUES"
+                    },
+                    "Court": {
+                        "label": "VOTRE COUR"
+                    }
+                },
+                "TheHunter": {
+                    "Society": {
+                        "label": "VOTRE SOCIÉTÉ"
+                    }
+                },
+                "TheImp": {
+                    "Establishment": {
+                        "label": "VOTRE ÉTABLISSEMENT"
+                    },
+                    "SchemesText": {
+                        "label": "VOS MAGOUILLES"
+                    },
+                    "SchemePayouts1": {
+                        "label": "GAINS"
+                    }
+                },
+                "TheOracle": {
+                    "Benefactor": {
+                        "label": "VOTRE BIENFAITEUR"
+                    },
+                    "Prophecy": {
+                        "label": "VOTRE PROPHÉTIE (choisissez-en une) :"
+                    },
+                    "Strengths": {
+                        "label": "FORCES (choisissez-en deux) :"
+                    },
+                    "Flaws": {
+                        "label": "FAIBLESSES (choisissez-en deux) :"
+                    }
+                },
+                "TheSpectre": {
+                    "Trauma": {
+                        "label": "TRAUMATISME"
+                    },
+                    "Anchors": {
+                        "label": "ANCRES (choisissez-en 4) :"
+                    },
+                    "PassingOn": {
+                        "label": "PASSER DE L'AUTRE CÔTÉ"
+                    }
+                },
+                "TheSworn": {
+                    "OathMasters": {
+                        "label": "VOS MAÎTRES (choisissez-en un) :"
+                    },
+                    "OathCharged": {
+                        "label": "VOUS ÊTES CHARGÉ DE (choisissez-en deux) :"
+                    },
+                    "Vows": {
+                        "label": "VOS VŒUX, vous devez… (choisissez-en 5) :"
+                    },
+                    "OathWeapon": {
+                        "label": "VOTRE ARME LÉGENDAIRE (choisissez-en une) :"
+                    }
+                },
+                "TheVamp": {
+                    "Web": {
+                        "label": "VOTRE TOILE"
+                    },
+                    "Harbor": {
+                        "label": "VOTRE REFUGE"
+                    }
+                },
+                "TheVeteran": {
+                    "Workshop": {
+                        "label": "VOTRE ATELIER"
+                    }
+                },
+                "TheWizard": {
+                    "Sanctum": {
+                        "label": "VOTRE SANCTUAIRE"
+                    },
+                    "Ward": {
+                        "label": "VOTRE PROTÉGÉ"
+                    }
+                },
+                "TheWolf": {
+                    "Territory1": {
+                        "label": "VOTRE TERRITOIRE"
+                    },
+                    "TransformationQualities": {
+                        "label": "LA TRANSFORMATION"
+                    }
+                },
+                "TheTainted": {
+                    "DarkPatron": {
+                        "label": "VOTRE PATRON OBSCUR (choisissez-en 2) :"
+                    },
+                    "YourDemonForm": {
+                        "label": "VOTRE FORME DÉMONIAQUE"
+                    },
+                    "DemonicJobs": {
+                        "label": "BOULOTS DÉMONIAQUES"
+                    }
+                }
+            },
+            "scar": {
+                "shattered": "Brisé",
+                "crushed": "Écrasé",
+                "fractured": "Fracturé",
+                "broken": "Rompu"
+            }
+        },
+        "FactionSheets": {
+            "label": "Faction",
+            "stats": {
+                "sizeLabel": "Taille",
+                "strengthLabel": "Force"
+            },
+            "attributes": {
+                "circlesLabel": "Cercle(s)",
+                "recruitmentLabel": "Recrutement",
+                "recruitmentDescription": "Remplir cette jauge ajoute +1 à la Taille. Si quelque chose réduit la Taille d'une faction, la jauge est effacée.",
+                "resourcesLabel": "Ressources",
+                "resourcesDescription": "Remplir cette jauge ajoute +1 à la Force et procure un nouvel atout. Si quelque chose réduit la Force d'une faction, la jauge de ressources est effacée.",
+                "stanceLabel": "Posture",
+                "stanceOptions": {
+                    "strivingLabel": "En expansion",
+                    "maintainingLabel": "Stable",
+                    "collapsingLabel": "En déclin"
+                },
+                "goalsLabel": "Objectifs",
+                "leadersLabel": "Dirigeants",
+                "assetsLabel": "Atouts"
+            },
+            "moveTypes": {
+                "factionMovesLabel": "Manœuvres de faction"
+            },
+            "equipmentTypes": {
+                "assetsLabel": "Atouts"
+            }
+        },
+        "CityHubSheets": {
+            "namePlaceholder": "Nom",
+            "emptyTables": "Rien ici pour le moment. Ajoutez des notes, des tables et des rumeurs pour ce hub.",
+            "tabs": {
+                "tables": {
+                    "label": "Tables et notes"
+                },
+                "connections": {
+                    "label": "Connexions"
+                }
+            },
+            "label": "Hub urbain",
+            "attributes": {
+                "dominantCircleLabel": "Cercle dominant",
+                "dominantCircleDescription": "Quel Cercle contrôle principalement ce hub ?",
+                "residentsLabel": "Résidents",
+                "residentsDescription": "PNJ importants qui vivent ou travaillent dans ce hub, y compris les relations de dette",
+                "relationshipsLabel": "Relations",
+                "relationshipsDescription": "Pistes de relations des PJ et connexions propres à ce hub",
+                "tablesLabel": "Tables",
+                "tablesDescription": "Tables pour générer au hasard des PNJ, lieux, rumeurs, factions et Lieux dans ce hub"
+            },
+            "details": {
+                "descriptionLabel": "Description",
+                "notesLabel": "Notes"
+            },
+            "moveTypes": {
+                "hubMovesLabel": "Manœuvres de hub"
+            },
+            "equipmentTypes": {
+                "assetsLabel": "Atouts"
+            }
+        },
+        "NPCSheets": {
+            "attributes": {
+                "harmCapacityLabel": "Capacité de blessures",
+                "statusLabel": "Statut",
+                "circleLabel": "Cercle",
+                "factionLabel": "Faction",
+                "drivesLabel": "Motivations",
+                "resistancesLabel": "Résistances",
+                "vulnerabilitiesLabel": "Vulnérabilités"
+            },
+            "details": {
+                "lookLabel": "Apparence",
+                "demeanorLabel": "Attitude",
+                "informationLabel": "Informations",
+                "informationValue": "Rôle : <br>Trait : <br>Travers : <br>Présentation : ",
+                "debtsLabel": "Dettes",
+                "notesLabel": "Notes"
+            },
+            "moveTypes": {
+                "npcMovesLabel": "Manœuvres de PNJ"
+            },
+            "equipmentTypes": {
+                "gearLabel": "Équipement"
+            },
+            "circleOptions": {
+                "mortalisLabel": "Mortel",
+                "nightLabel": "Nocturne",
+                "powerLabel": "Éveillé",
+                "wildLabel": "Indompté"
+            }
+        },
+        "Tags": {
+            "equipment": {
+                "hand": {
+                    "value": "contact",
+                    "description": "ne peut être utilisé qu'à très courte portée, par exemple en touchant ou en frappant quelqu'un à mains nues."
+                },
+                "close": {
+                    "value": "proche",
+                    "description": "peut être utilisé contre quelqu'un à moins d'un mètre environ, à peu près la longueur de l'arme elle-même."
+                },
+                "near": {
+                    "value": "moyenne portée",
+                    "description": "peut être utilisé contre quelqu'un à proximité relative, entre 2 et 6 mètres."
+                },
+                "far": {
+                    "value": "lointain",
+                    "description": "peut être utilisé contre quelqu'un à plus longue portée, à plus de 6 mètres ou davantage (dans de bonnes conditions)."
+                },
+                "anchored": {
+                    "value": "ancré",
+                    "description": "ancré mystiquement à son propriétaire ; l'objet revient sur commande, ne peut pas être perdu, etc."
+                },
+                "armorPiercing": {
+                    "value": "perce-armure",
+                    "description": "ignore la valeur d'armure de l'adversaire et inflige la totalité des blessures."
+                },
+                "area": {
+                    "value": "zone",
+                    "description": "affecte une zone plutôt qu'un seul personnage. Utilisé contre un groupe, ignore la taille du groupe pour déterminer les blessures infligées, à condition que le groupe soit suffisamment resserré."
+                },
+                "autofire": {
+                    "value": "tir automatique",
+                    "description": "peut être utilisé comme une arme +zone, mais cela épuise l'objet : le personnage doit le recharger ou le restaurer."
+                },
+                "booby-trapped": {
+                    "value": "piégé",
+                    "description": "conçu pour infliger des blessures à quiconque, hormis le propriétaire, interagit avec l'objet ; le propriétaire peut indiquer aux autres comment éviter le piège."
+                },
+                "cherished": {
+                    "value": "chéri",
+                    "description": "aimé pour des raisons sentimentales (par ex. un héritage de famille ou le cadeau d'un amant). Une fois par session, le propriétaire peut ignorer la marque de corruption en l'utilisant, mais la perte irrévocable d'un objet +chéri inflige une évolution de corruption."
+                },
+                "concealable": {
+                    "value": "dissimulable",
+                    "description": "facile à garder hors de vue, assez petit pour tenir dans la poche d'une veste."
+                },
+                "exhausting": {
+                    "value": "épuisant",
+                    "description": "fatigue rapidement la personne qui le manie ; un usage répété peut exiger de l'utilisateur qu'il garde son sang-froid."
+                },
+                "fire": {
+                    "value": "feu",
+                    "description": "enflamme les matières combustibles à proximité et cause de graves brûlures aux cibles qu'il blesse ; les créatures surnaturelles vulnérables au feu subissent des blessures supplémentaires et/ou fuient quand on utilise sur elles un objet +feu."
+                },
+                "fragile": {
+                    "value": "fragile",
+                    "description": "cassant ou peu solide, il se brisera probablement dès la première utilisation."
+                },
+                "loud": {
+                    "value": "bruyant",
+                    "description": "quand il est utilisé, tous ceux qui sont à proximité l'entendent et peuvent potentiellement identifier ce qui a fait le bruit ; il réveille les dormeurs, surprend ou effraie ceux qui ne s'y attendent pas, etc."
+                },
+                "messy": {
+                    "value": "sanglant",
+                    "description": "inflige des blessures graves et sanglantes ou détruit l'environnement autour de la cible. Ces objets ne conviennent pas au travail de précision."
+                },
+                "mythic": {
+                    "value": "mythique",
+                    "description": "connu dans les mythes ou les légendes (par ex. Excalibur ou Agbavboko) ; il est pratiquement impossible à cacher ou à déguiser."
+                },
+                "reload": {
+                    "value": "rechargement",
+                    "description": "contient des munitions limitées et doit être rechargé souvent quand on l'utilise."
+                },
+                "reputation": {
+                    "value": "réputation",
+                    "description": "bien considéré par au moins un Cercle ; le propriétaire prend +1 continu pour persuader ou refuser d'honorer une Dette face à un membre d'un Cercle concerné."
+                },
+                "silver": {
+                    "value": "argent",
+                    "description": "fait d'un matériau unique ou béni par quelqu'un d'une grande foi. Les créatures surnaturelles peuvent y être particulièrement vulnérables : +pa quand on l'utilise contre elles, ou +1 blessure infligée."
+                },
+                "coldIron": {
+                    "value": "fer froid",
+                    "description": "fait d'un matériau unique ou béni par quelqu'un d'une grande foi. Les créatures surnaturelles peuvent y être particulièrement vulnérables : +pa quand on l'utilise contre elles, ou +1 blessure infligée."
+                },
+                "holy": {
+                    "value": "sacré",
+                    "description": "fait d'un matériau unique ou béni par quelqu'un d'une grande foi. Les créatures surnaturelles peuvent y être particulièrement vulnérables : +pa quand on l'utilise contre elles, ou +1 blessure infligée."
+                },
+                "smoke": {
+                    "value": "fumée",
+                    "description": "produit assez de fumée pour offrir un couvert à tous ceux qui s'y trouvent, et probablement l'occasion de s'échapper d'une situation dangereuse."
+                },
+                "stun": {
+                    "value": "étourdissant",
+                    "description": "capable d'infliger des s-blessures (page 48) au lieu de blessures normales."
+                }
+            }
+        },
+        "Settings": {
+            "game": {
+                "heading": "Urban Shadows 2e",
+                "publisher": {
+                    "title": "Magpie Games"
+                },
+                "github": {
+                    "title": "Dépôt du module"
+                },
+                "kofi": {
+                    "title": "Me soutenir sur Ko-fi"
+                }
+            },
+            "startup": {
+                "name": "Premier démarrage",
+                "dialog": {
+                    "title": "Bienvenue dans Urban Shadows 2e",
+                    "content": "Souhaitez-vous utiliser l'écran de démarrage personnalisé de ce module ?"
+                }
+            },
+            "img": {
+                "name": "Utiliser l'image de connexion Urban Shadows 2e ?",
+                "hint": "Si activé : utilise l'image de connexion du module ; si désactivé : utilise l'image par défaut ou celle définie par l'utilisateur."
+            }
+        }
+    }
+}
