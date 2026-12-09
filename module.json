@@ -1,7 +1,7 @@
 {
   "id": "urban-shadows-pbta",
   "title": "Urban Shadows 2E (PbtA)",
-  "description": "Unofficial Urban Shadows 2E RPG custom sheet module, to be used with the Powered by the Apocalypse (PbtA) system.",
+  "description": "Unofficial Urban Shadows 2E (2nd edition) RPG custom sheet module, to be used with the Powered by the Apocalypse (PbtA) system. The 1st edition is not supported.",
   "version": "#{VERSION}#",
   "compatibility": {
     "minimum": 14,
