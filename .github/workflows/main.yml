@@ -70,19 +70,17 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
 
-      # Extract version embedded in the tag.
-      # This step expects the tag to be one of the following formats:
-      #   - "v<major>.<minor>.<patch>" (e.g., "v1.2.3")
-      #   - "<major>.<minor>.<patch>"  (e.g., "1.2.3")
-      #
-      # The version will be used by later steps to fill in the value for the
-      # "version" key required for a valid module manifest.
+      # Version embedded in the tag: "v1.2.3" or "1.2.3" -> "1.2.3".
+      # The tag goes through an environment variable, never straight into the script.
       - name: Extract Version From Tag
         id: get_version
-        uses: battila7/get-version-action@v2
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          echo "version-without-v=${TAG#v}" >> "$GITHUB_OUTPUT"
 
 
       # Modify "module.json" with values specific to the release.
@@ -93,7 +91,7 @@ jobs:
       # committed to the repository, and only exist in the action's filesystem.
       - name: Modify Module Manifest With Release-Specific Values
         id: sub_manifest_link_version
-        uses: cschleiden/replace-tokens@v1
+        uses: cschleiden/replace-tokens@63252851d87eb5cb853019ba8538b5c51813779d # v1
         with:
           files: 'module.json'
         env:
@@ -142,7 +140,7 @@ jobs:
       # Update the GitHub release with the manifest and module archive files.
       - name: Update Release With Files
         id: create_version_release
-        uses: ncipollo/release-action@v1
+        uses: ncipollo/release-action@339a81892b84b4eeb0f6e744e4574d79d0d9b8dd # v1
         with:
           allowUpdates: true
           name: ${{ github.event.release.name }}
