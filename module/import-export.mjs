@@ -3,6 +3,9 @@ import { planCharacter, readCharacter, resolveUpdate } from "./import/character-
 
 const MODULE_ID = "urban-shadows-pbta";
 
+/** Largest accepted import file: a character document is a few KB, this only guards against a wrong file. */
+const MAX_IMPORT_BYTES = 1024 * 1024;
+
 const t = (key, data) => (data ? game.i18n.format(key, data) : game.i18n.localize(key));
 const notify = (level, key, data) => ui.notifications[level](t(key, data), { console: false });
 
@@ -81,7 +84,12 @@ export async function openImport() {
       label: t("US2E.Import.submit"),
       callback: async (_event, button) => {
         const file = button.form.elements.file?.files?.[0];
-        return file ? file.text() : button.form.elements.text.value;
+        if (!file) return button.form.elements.text.value;
+        if (file.size > MAX_IMPORT_BYTES) {
+          ui.notifications.error(t("US2E.Import.error.tooLarge", { max: MAX_IMPORT_BYTES / 1024 }));
+          return null;
+        }
+        return file.text();
       },
     },
   });

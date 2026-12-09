@@ -162,67 +162,19 @@ Hooks.once("ready", async function () {
   await migrateWorldData();
 });
 
-Hooks.on("renderActorSheet", async (app, html) => {
-  // Update Stat Scar labels
+/** Scar wording shown next to each stat's toggle, by stat. */
+const SCAR_LABELS = { blood: "shattered", heart: "crushed", mind: "fractured", spirit: "broken" };
 
-  // Blood
-  const bloodToggleInput = html[0].querySelector(
-    'li.stat > label.cell__title[for="system.stats.blood.value"] ~ label.stat-toggle.checkbox input'
-  );
-
-  if (bloodToggleInput) {
-    const parentLabel = bloodToggleInput.parentElement;
-    const textNode = Array.from(parentLabel.childNodes).find(
+Hooks.on("renderActorSheet", (app, html) => {
+  if (app.actor?.type !== "character") return;
+  for (const [stat, scar] of Object.entries(SCAR_LABELS)) {
+    const toggle = html[0].querySelector(
+      `li.stat > label.cell__title[for="system.stats.${stat}.value"] ~ label.stat-toggle.checkbox input`
+    );
+    const textNode = Array.from(toggle?.parentElement.childNodes ?? []).find(
       (node) => node.nodeType === Node.TEXT_NODE
     );
-    if (textNode) {
-      textNode.nodeValue =  game.i18n.localize("US2E.CharacterSheets.scar.shattered");
-    }
-  }
-
-  // Heart
-  const heartToggleInput = html[0].querySelector(
-    'li.stat > label.cell__title[for="system.stats.heart.value"] ~ label.stat-toggle.checkbox input'
-  );
-
-  if (heartToggleInput) {
-    const parentLabel = heartToggleInput.parentElement;
-    const textNode = Array.from(parentLabel.childNodes).find(
-      (node) => node.nodeType === Node.TEXT_NODE
-    );
-    if (textNode) {
-      textNode.nodeValue = game.i18n.localize("US2E.CharacterSheets.scar.crushed");
-    }
-  }
-
-  // Mind
-  const mindToggleInput = html[0].querySelector(
-    'li.stat > label.cell__title[for="system.stats.mind.value"] ~ label.stat-toggle.checkbox input'
-  );
-
-  if (mindToggleInput) {
-    const parentLabel = mindToggleInput.parentElement;
-    const textNode = Array.from(parentLabel.childNodes).find(
-      (node) => node.nodeType === Node.TEXT_NODE
-    );
-    if (textNode) {
-      textNode.nodeValue = game.i18n.localize("US2E.CharacterSheets.scar.fractured");
-    }
-  }
-
-  // Spirit
-  const spiritToggleInput = html[0].querySelector(
-    'li.stat > label.cell__title[for="system.stats.spirit.value"] ~ label.stat-toggle.checkbox input'
-  );
-
-  if (spiritToggleInput) {
-    const parentLabel = spiritToggleInput.parentElement;
-    const textNode = Array.from(parentLabel.childNodes).find(
-      (node) => node.nodeType === Node.TEXT_NODE
-    );
-    if (textNode) {
-      textNode.nodeValue = game.i18n.localize("US2E.CharacterSheets.scar.broken");
-    }
+    if (textNode) textNode.nodeValue = game.i18n.localize(`US2E.CharacterSheets.scar.${scar}`);
   }
 });
 

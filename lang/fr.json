@@ -25,17 +25,6 @@
             "advancementsTab": "Évolutions",
             "playbookTab": "Livret",
             "noPlaybook": "Choisissez un livret dans la liste en haut de la fiche pour afficher ses champs.",
-            "rollResults": {
-                "complications": "Complications",
-                "partialSuccess": "Réussite partielle",
-                "success": "Réussite",
-                "critical": "Critique"
-            },
-            "shiftStats": {
-                "label": "Déplacer les stats",
-                "statLabel": "Stat",
-                "statsLabel": "Stats"
-            },
             "stats": {
                 "blood": "Sang",
                 "heart": "Cœur",
@@ -46,9 +35,7 @@
                 "power": "Éveillés",
                 "wild": "Indomptés"
             },
-            "statToggle": "Bascule de stat",
             "details": {
-                "biographyLabel": "Biographie",
                 "lookLabel": "Apparence",
                 "demeanorLabel": "Attitude",
                 "questionsLabel": "Questions",
@@ -57,8 +44,6 @@
             "moveTypes": {
                 "basicLabel": "Manœuvres de base",
                 "playbookLabel": "Manœuvres du livret",
-                "basicMovesLabel": "Manœuvres de base",
-                "playbookMovesLabel": "Manœuvres du livret",
                 "debtMovesLabel": "Manœuvres de dette",
                 "circleMovesLabel": "Manœuvres de cercle",
                 "cityMovesLabel": "Manœuvres de la ville",
@@ -67,8 +52,7 @@
                 "spellsLabel": "Sorts"
             },
             "equipmentTypes": {
-                "gearLabel": "Équipement",
-                "debtLabel": "Dette"
+                "gearLabel": "Équipement"
             },
             "Attributes": {
                 "harm": {
@@ -212,12 +196,6 @@
                     },
                     "Harbor": {
                         "label": "VOTRE REFUGE"
-                    },
-                    "HarborAdvantages": {
-                        "description": "CHOISISSEZ 2 AVANTAGES :"
-                    },
-                    "HarborDangers": {
-                        "description": "CHOISISSEZ 2 DANGERS :"
                     }
                 },
                 "TheVeteran": {
@@ -258,22 +236,6 @@
                 "crushed": "Écrasé",
                 "fractured": "Fracturé",
                 "broken": "Rompu"
-            },
-            "attr": {
-                "xpLabel": "Expérience",
-                "injuryLabel": "Blessure",
-                "coinLabel": "Pièces",
-                "conditions": {
-                    "label": "États",
-                    "description": "Description des états",
-                    "options": {
-                        "0": "Fatigué",
-                        "1": "Effrayé",
-                        "2": "Blessé",
-                        "3": "En colère",
-                        "4": "Confus"
-                    }
-                }
             }
         },
         "FactionSheets": {
@@ -329,7 +291,6 @@
             },
             "details": {
                 "descriptionLabel": "Description",
-                "atmosphereLabel": "Ambiance",
                 "notesLabel": "Notes"
             },
             "moveTypes": {
@@ -340,13 +301,6 @@
             }
         },
         "NPCSheets": {
-            "attr": {
-                "factionLabel": "Faction",
-                "injuryLabel": "Blessure",
-                "flyLabel": "Peut voler ?",
-                "ageLabel": "Âge"
-            },
-            "lootLabel": "Butin",
             "attributes": {
                 "harmCapacityLabel": "Capacité de blessures",
                 "statusLabel": "Statut",
@@ -357,7 +311,6 @@
                 "vulnerabilitiesLabel": "Vulnérabilités"
             },
             "details": {
-                "biographyLabel": "Biographie",
                 "lookLabel": "Apparence",
                 "demeanorLabel": "Attitude",
                 "informationLabel": "Informations",
@@ -366,12 +319,10 @@
                 "notesLabel": "Notes"
             },
             "moveTypes": {
-                "basicLabel": "Manœuvres de base",
                 "npcMovesLabel": "Manœuvres de PNJ"
             },
             "equipmentTypes": {
-                "gearLabel": "Équipement",
-                "debtLabel": "Dette"
+                "gearLabel": "Équipement"
             },
             "circleOptions": {
                 "mortalisLabel": "Mortel",
@@ -515,7 +466,8 @@
             "success": "Personnage « {name} » importé.",
             "warnings": "Personnage « {name} » importé avec des remarques : {list}",
             "error": {
-                "invalid": "Ce document ne peut pas être importé : {errors}"
+                "invalid": "Ce document ne peut pas être importé : {errors}",
+                "tooLarge": "Ce fichier est trop volumineux pour être importé (limite : {max} Ko)."
             },
             "warning": {
                 "playbookMissing": "aucun livret de slug « {slug} » dans le module, le personnage n'a pas de livret",

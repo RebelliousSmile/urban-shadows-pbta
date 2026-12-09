@@ -23,8 +23,7 @@
     "@foundryvtt/foundryvtt-cli": "^1.0.3",
     "dotenv": "^16.4.5",
     "esbuild": "^0.28.2",
-    "globals": "^15.13.0",
-    "sass": "^1.53.0",
+    "sass": "^1.109.0",
     "schema-pbta": "https://github.com/RebelliousSmile/schema-pbta/releases/download/v17.0.0/schema-pbta-17.0.0.tgz"
   }
 }

@@ -25,17 +25,6 @@
             "advancementsTab": "Advancements",
             "playbookTab": "Playbook",
             "noPlaybook": "Choose a playbook in the list at the top of the sheet to show its fields.",
-            "rollResults": {
-                "complications": "Complications",
-                "partialSuccess": "Partial Success",
-                "success": "Success",
-                "critical": "Critical"
-            },
-            "shiftStats": {
-                "label": "Shift Stats",
-                "statLabel": "Stat",
-                "statsLabel": "Stats"
-            },
             "stats": {
                 "blood": "Blood",
                 "heart": "Heart",
@@ -46,9 +35,7 @@
                 "power": "Power",
                 "wild": "Wild"
             },
-            "statToggle": "Stat Toggle",
             "details": {
-                "biographyLabel": "Biography",
                 "lookLabel": "Looks",
                 "demeanorLabel": "Demeanor",
                 "questionsLabel": "Questions",
@@ -57,8 +44,6 @@
             "moveTypes": {
                 "basicLabel": "Basic Moves",
                 "playbookLabel": "Playbook Moves",
-                "basicMovesLabel": "Basic Moves",
-                "playbookMovesLabel": "Playbook Moves",
                 "debtMovesLabel": "Debt Moves",
                 "circleMovesLabel": "Circle Moves",
                 "cityMovesLabel": "City Moves",
@@ -67,8 +52,7 @@
                 "spellsLabel": "Spells"
             },
             "equipmentTypes": {
-                "gearLabel": "Gear",
-                "debtLabel": "Debt"
+                "gearLabel": "Gear"
             },
             "Attributes": {
                 "harm": {
@@ -212,12 +196,6 @@
                     },
                     "Harbor": {
                         "label": "YOUR HARBOR"
-                    },
-                    "HarborAdvantages": {
-                        "description": "CHOOSE 2 ADVANTAGES:"
-                    },
-                    "HarborDangers": {
-                        "description": "CHOOSE 2 DANGERS:"
                     }
                 },
                 "TheVeteran": {
@@ -258,22 +236,6 @@
                 "crushed": "Crushed",
                 "fractured": "Fractured",
                 "broken": "Broken"
-            },
-            "attr": {
-                "xpLabel": "Experience",
-                "injuryLabel": "Injury",
-                "coinLabel": "Coin",
-                "conditions": {
-                    "label": "Conditions",
-                    "description": "Conditions description",
-                    "options": {
-                        "0": "Tired",
-                        "1": "Scared",
-                        "2": "Hurt",
-                        "3": "Angry",
-                        "4": "Confused"
-                    }
-                }
             }
         },
         "FactionSheets": {
@@ -324,12 +286,11 @@
                 "residentsDescription": "Important NPCs who live or work in this hub, including debt relationships",
                 "relationshipsLabel": "Relationships",
                 "relationshipsDescription": "PC relationship prompts and connections specific to this hub",
-                "tablesLabel": "Tables", 
+                "tablesLabel": "Tables",
                 "tablesDescription": "Tables for generating random NPCs, locations, rumors, factions, and Locations in this hub"
             },
             "details": {
                 "descriptionLabel": "Description",
-                "atmosphereLabel": "Atmosphere",
                 "notesLabel": "Notes"
             },
             "moveTypes": {
@@ -340,13 +301,6 @@
             }
         },
         "NPCSheets": {
-            "attr": {
-                "factionLabel": "Faction",
-                "injuryLabel": "Injury",
-                "flyLabel": "Can Fly?",
-                "ageLabel": "Age"
-            },
-            "lootLabel": "Loot",
             "attributes": {
                 "harmCapacityLabel": "Harm Capacity",
                 "statusLabel": "Status",
@@ -357,7 +311,6 @@
                 "vulnerabilitiesLabel": "Vulnerabilities"
             },
             "details": {
-                "biographyLabel": "Biography",
                 "lookLabel": "Look",
                 "demeanorLabel": "Demeanor",
                 "informationLabel": "Information",
@@ -366,12 +319,10 @@
                 "notesLabel": "Notes"
             },
             "moveTypes": {
-                "basicLabel": "Basic Moves",
                 "npcMovesLabel": "NPC Moves"
             },
             "equipmentTypes": {
-                "gearLabel": "Gear",
-                "debtLabel": "Debt"
+                "gearLabel": "Gear"
             },
             "circleOptions": {
                 "mortalisLabel": "Mortalis",
@@ -482,17 +433,17 @@
         },
         "Settings": {
             "game": {
-				"heading": "Urban Shadows 2e",
-				"publisher": {
-					"title": "Magpie Games"
-				},
-				"github": {
-					"title": "Module Repository"
-				},
-				"kofi": {
-					"title": "Support me on Ko-fi"
-				}
-			},
+                "heading": "Urban Shadows 2e",
+                "publisher": {
+                    "title": "Magpie Games"
+                },
+                "github": {
+                    "title": "Module Repository"
+                },
+                "kofi": {
+                    "title": "Support me on Ko-fi"
+                }
+            },
             "startup": {
                 "name": "First Time Startup",
                 "dialog": {
@@ -515,7 +466,8 @@
             "success": "Character \"{name}\" imported.",
             "warnings": "Character \"{name}\" imported with remarks: {list}",
             "error": {
-                "invalid": "This document cannot be imported: {errors}"
+                "invalid": "This document cannot be imported: {errors}",
+                "tooLarge": "This file is too large to import (limit: {max} KB)."
             },
             "warning": {
                 "playbookMissing": "no playbook with the slug \"{slug}\" in the module, the character has no playbook",
